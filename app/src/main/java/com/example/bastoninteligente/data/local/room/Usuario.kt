@@ -1,0 +1,10 @@
+package com.example.bastoninteligente.data.local.room
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "usuarios")
+data class Usuario(
+    @PrimaryKey val usuario: String,
+    val contra: String
+)

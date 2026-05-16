@@ -1,0 +1,87 @@
+package com.example.bastoninteligente.ui.home
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.bastoninteligente.R
+import com.example.bastoninteligente.ui.navigation.NavigationDestination
+
+object MenuDestination : NavigationDestination {
+    override val ruta = "menu"
+    override val tituloRecurso = "Menú"
+}
+
+@Composable
+fun MenuScreen(modifier: Modifier = Modifier) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 30.dp)
+    ) {
+        Text(
+            text = "Menu",
+            fontSize = 40.sp
+        )
+        CardOpcion("Consultar Clima", R.drawable.nubes)
+        CardOpcion("Tablero Lectura", R.drawable.tablero_lectura)
+        CardOpcion("Tablero Interacción", R.drawable.tablero_interactivo)
+        CardOpcion("GPS y Cámara", R.drawable.gps_camara)
+    }
+}
+
+@Composable
+fun CardOpcion(opcion: String, imagen: Int, modifier: Modifier = Modifier) {
+    Spacer(modifier = Modifier.height(40.dp))
+    Card(
+        border = BorderStroke(2.dp, Color.Red),
+        modifier = Modifier
+            .width(320.dp)
+    ) {
+        Text(
+            text = opcion,
+            fontSize = 30.sp,
+            color = Color.White,
+            modifier = Modifier
+                .background(Color.Blue)
+                .fillMaxWidth()
+        )
+        Image(
+            painter = painterResource(id = imagen),
+            contentDescription = "Clouds",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(190.dp)
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MenuPreview() {
+    MenuScreen()
+}
