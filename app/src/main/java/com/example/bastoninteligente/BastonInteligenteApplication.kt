@@ -2,21 +2,25 @@ package com.example.bastoninteligente
 
 import android.app.Application
 import com.example.bastoninteligente.data.local.datastore.DataStoreManager
-import com.example.bastoninteligente.data.local.room.AppContainer
-import com.example.bastoninteligente.data.local.room.AppDataContainer
+import com.example.bastoninteligente.data.local.room.RoomAppContainer
+import com.example.bastoninteligente.data.local.room.RoomAppDataContainer
+import com.example.bastoninteligente.data.network.RetrofitAppContainer
+import com.example.bastoninteligente.data.network.RetrofitDefaultAppContainer
 
 class BastonInteligenteApplication : Application() {
 
     /**
      * Instancia de AppContainer utilizada por el resto de las clases para obtener dependencias
      */
-    lateinit var contenedor: AppContainer
+    lateinit var roomContenedor: RoomAppContainer
 
     val dataStoreManager: DataStoreManager by lazy { DataStoreManager(this) }
 
+    val retrofitContenedor: RetrofitAppContainer by lazy { RetrofitDefaultAppContainer() }
+
     override fun onCreate() {
         super.onCreate()
-        contenedor = AppDataContainer(this)
+        roomContenedor = RoomAppDataContainer(this)
     }
 
 }

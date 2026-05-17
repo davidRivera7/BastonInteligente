@@ -3,6 +3,7 @@ package com.example.bastoninteligente.ui.home
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +34,13 @@ object MenuDestination : NavigationDestination {
 }
 
 @Composable
-fun MenuScreen(modifier: Modifier = Modifier) {
+fun MenuScreen(
+    navegarA_Clima: () -> Unit,
+    navegarA_TableroLectura: () -> Unit,
+    navegarA_TableroInteractivo: () -> Unit,
+    navegarA_GpsCamara: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
@@ -46,20 +53,26 @@ fun MenuScreen(modifier: Modifier = Modifier) {
             text = "Menu",
             fontSize = 40.sp
         )
-        CardOpcion("Consultar Clima", R.drawable.nubes)
-        CardOpcion("Tablero Lectura", R.drawable.tablero_lectura)
-        CardOpcion("Tablero Interacción", R.drawable.tablero_interactivo)
-        CardOpcion("GPS y Cámara", R.drawable.gps_camara)
+        CardOpcion(navegarA_Clima,"Consultar Clima", R.drawable.nubes)
+        CardOpcion(navegarA_TableroLectura,"Tablero Lectura", R.drawable.tablero_lectura)
+        CardOpcion(navegarA_TableroInteractivo,"Tablero Interacción", R.drawable.tablero_interactivo)
+        CardOpcion(navegarA_GpsCamara,"GPS y Cámara", R.drawable.gps_camara)
     }
 }
 
 @Composable
-fun CardOpcion(opcion: String, imagen: Int, modifier: Modifier = Modifier) {
+fun CardOpcion(
+    navegarA_: () -> Unit,
+    opcion: String,
+    imagen: Int,
+    modifier: Modifier = Modifier
+) {
     Spacer(modifier = Modifier.height(40.dp))
     Card(
         border = BorderStroke(2.dp, Color.Red),
         modifier = Modifier
             .width(320.dp)
+            .clickable { navegarA_() }
     ) {
         Text(
             text = opcion,
@@ -83,5 +96,5 @@ fun CardOpcion(opcion: String, imagen: Int, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun MenuPreview() {
-    MenuScreen()
+    MenuScreen({}, {}, {}, {})
 }

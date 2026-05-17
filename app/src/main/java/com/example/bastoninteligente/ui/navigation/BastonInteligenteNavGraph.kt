@@ -9,6 +9,14 @@ import com.example.bastoninteligente.ui.home.InicioSesionDestination
 import com.example.bastoninteligente.ui.home.InicioSesionScreen
 import com.example.bastoninteligente.ui.home.MenuDestination
 import com.example.bastoninteligente.ui.home.MenuScreen
+import com.example.bastoninteligente.ui.item.ClimaDestination
+import com.example.bastoninteligente.ui.item.ClimaScreen
+import com.example.bastoninteligente.ui.item.GpsCamaraDestination
+import com.example.bastoninteligente.ui.item.GpsCamaraScreen
+import com.example.bastoninteligente.ui.item.TableroInteractivoDestination
+import com.example.bastoninteligente.ui.item.TableroInteractivoScreen
+import com.example.bastoninteligente.ui.item.TableroLecturaDestination
+import com.example.bastoninteligente.ui.item.TableroLecturaScreen
 
 @Composable
 fun BastonInteligenteNavHost(
@@ -25,8 +33,32 @@ fun BastonInteligenteNavHost(
                 navegarA_Menu = { navController.navigate(MenuDestination.ruta) }
             )
         }
+
         composable(route = MenuDestination.ruta) {
-            MenuScreen()
+            MenuScreen(
+                navegarA_Clima = { navController.navigate(ClimaDestination.ruta) },
+                navegarA_TableroLectura= { navController.navigate(TableroLecturaDestination.ruta) },
+                navegarA_TableroInteractivo= { navController.navigate(TableroInteractivoDestination.ruta) },
+                navegarA_GpsCamara= { navController.navigate(GpsCamaraDestination.ruta) },
+            )
+        }
+
+        composable(route = ClimaDestination.ruta) {
+            ClimaScreen(
+                navegarArriba = { navController.navigateUp() }
+            )
+        }
+
+        composable(route = TableroLecturaDestination.ruta) {
+            TableroLecturaScreen()
+        }
+
+        composable(route = TableroInteractivoDestination.ruta) {
+            TableroInteractivoScreen()
+        }
+
+        composable(route = GpsCamaraDestination.ruta) {
+            GpsCamaraScreen()
         }
     }
 }
