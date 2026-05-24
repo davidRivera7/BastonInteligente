@@ -36,6 +36,7 @@ fun BastonInteligenteNavHost(
 
         composable(route = MenuDestination.ruta) {
             MenuScreen(
+                navegarArriba = { navController.navigateUp() },
                 navegarA_Clima = { navController.navigate(ClimaDestination.ruta) },
                 navegarA_TableroLectura= { navController.navigate(TableroLecturaDestination.ruta) },
                 navegarA_TableroInteractivo= { navController.navigate(TableroInteractivoDestination.ruta) },
@@ -50,11 +51,15 @@ fun BastonInteligenteNavHost(
         }
 
         composable(route = TableroLecturaDestination.ruta) {
-            TableroLecturaScreen()
+            TableroLecturaScreen(
+                navegarArriba = { navController.navigateUp() }
+            )
         }
 
         composable(route = TableroInteractivoDestination.ruta) {
-            TableroInteractivoScreen()
+            TableroInteractivoScreen(
+                navegarArriba = { navController.navigateUp() }
+            )
         }
 
         composable(route = GpsCamaraDestination.ruta) {

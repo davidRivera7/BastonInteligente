@@ -41,6 +41,14 @@ android {
     buildFeatures {
         compose = true
     }
+    // Para mqtt:
+    packaging {
+        resources {
+            excludes += "META-INF/INDEX.LIST"
+            excludes += "META-INF/io.netty.versions.properties"
+            excludes += "META-INF/LICENSE.txt"
+        }
+    }
 }
 
 dependencies {
@@ -79,4 +87,7 @@ dependencies {
 
     //DataStore:
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // Cliente MQTT
+    implementation("com.hivemq:hivemq-mqtt-client:1.3.3")
 }

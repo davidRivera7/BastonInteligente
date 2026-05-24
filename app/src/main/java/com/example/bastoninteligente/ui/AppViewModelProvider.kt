@@ -2,13 +2,14 @@ package com.example.bastoninteligente.ui
 
 import android.app.Application
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.bastoninteligente.BastonInteligenteApplication
 import com.example.bastoninteligente.ui.home.InicioSesionViewModel
 import com.example.bastoninteligente.ui.item.ClimaViewModel
+import com.example.bastoninteligente.ui.item.TableroInteractivoViewModel
+import com.example.bastoninteligente.ui.item.TableroLecturaViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
@@ -20,6 +21,16 @@ object AppViewModelProvider {
         initializer {
             ClimaViewModel(
                 climaRepository = bastonInteligenteApplication().retrofitContenedor.climaRepository
+            )
+        }
+        initializer {
+            TableroLecturaViewModel(
+                mqttManager = bastonInteligenteApplication().mqttManager
+            )
+        }
+        initializer {
+            TableroInteractivoViewModel(
+                mqttManager = bastonInteligenteApplication().mqttManager
             )
         }
     }
