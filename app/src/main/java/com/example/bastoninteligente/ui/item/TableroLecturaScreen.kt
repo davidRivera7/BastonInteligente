@@ -76,6 +76,7 @@ fun TableroLecturaBody(
     val textoZumbador = if (bastonState.zumbador == 1) "Encendido 🔊" else "Apagado"
     val textoVibracion = if (bastonState.vibracion == 1) "Vibrando 📳" else "Inactivo"
     val textoCamara = if (bastonState.camara == 1) "⚠️ Persona detectada" else "Despejado"
+    val textoBocina = if (bastonState.bocina == "1") "Activando.." else bastonState.bocina
 
     Column(
         modifier = modifier
@@ -90,7 +91,7 @@ fun TableroLecturaBody(
             Componente("Vibración", textoVibracion, Modifier.weight(1f))
         }
         Row(modifier = Modifier) {
-            Componente("Bocina", bastonState.bocina, Modifier.weight(1f))
+            Componente("Bocina", textoBocina, Modifier.weight(1f))
             Componente("Cámara", textoCamara, Modifier.weight(1f))
         }
     }
