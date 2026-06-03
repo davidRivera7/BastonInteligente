@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -29,13 +28,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bastoninteligente.BastonInteligenteBarraSuperior
-import com.example.bastoninteligente.data.local.mqtt.BastonUiState
+import com.example.bastoninteligente.data.network.mqtt.BastonUiState
 import com.example.bastoninteligente.ui.AppViewModelProvider
 import com.example.bastoninteligente.ui.navigation.NavigationDestination
 
 object TableroLecturaDestination : NavigationDestination {
     override val ruta = "reading_board"
-    override val tituloRecurso = "Tablero Interactivo"
+    override val tituloRecurso = "Tablero de Lectura"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

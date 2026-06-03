@@ -1,4 +1,4 @@
-package com.example.bastoninteligente.data.network
+package com.example.bastoninteligente.data.network.retrofit
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

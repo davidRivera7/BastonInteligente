@@ -26,10 +26,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bastoninteligente.BastonInteligenteBarraSuperior
 import com.example.bastoninteligente.R
-import com.example.bastoninteligente.data.network.Clima
-import com.example.bastoninteligente.data.network.obtenerDescripcionClima
-import com.example.bastoninteligente.data.network.obtenerDireccionViento
-import com.example.bastoninteligente.data.network.obtenerEstadoDia
+import com.example.bastoninteligente.data.network.retrofit.Clima
+import com.example.bastoninteligente.data.network.retrofit.obtenerDescripcionClima
+import com.example.bastoninteligente.data.network.retrofit.obtenerDireccionViento
+import com.example.bastoninteligente.data.network.retrofit.obtenerEstadoDia
 import com.example.bastoninteligente.ui.AppViewModelProvider
 import com.example.bastoninteligente.ui.navigation.NavigationDestination
 

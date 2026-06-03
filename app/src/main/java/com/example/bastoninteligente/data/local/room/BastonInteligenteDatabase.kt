@@ -8,10 +8,10 @@ import androidx.room.RoomDatabase
 /**
  * Clase de base de datos con un objeto de instancia único.
  */
-@Database(entities = [Usuario::class], version = 1, exportSchema = false)
+@Database(entities = [AlertaBocina::class], version = 1, exportSchema = false)
 abstract class BastonInteligenteDatabase : RoomDatabase() {
 
-    abstract fun usuarioDao(): UsuarioDao
+    abstract fun alertaBocinaDao(): AlertaBocinaDao
 
     companion object {
         @Volatile

@@ -6,11 +6,11 @@ import android.content.Context
  * Contenedor de App para inyecciones de dependencias
  */
 interface RoomAppContainer {
-    val usuariosRepository: UsuariosRepository
+    val alertasBocinaRepository: AlertasBocinaRepository
 }
 
 class RoomAppDataContainer(private val context: Context) : RoomAppContainer {
-    override val usuariosRepository: UsuariosRepository by lazy {
-        OfflineUsuariosRepository(BastonInteligenteDatabase.getDatabase(context).usuarioDao())
+    override val alertasBocinaRepository: AlertasBocinaRepository by lazy {
+        OfflineAlertasBocinaRepository(BastonInteligenteDatabase.getDatabase(context).alertaBocinaDao())
     }
 }

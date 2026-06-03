@@ -45,6 +45,7 @@ fun MenuScreen(
     navegarA_TableroLectura: () -> Unit,
     navegarA_TableroInteractivo: () -> Unit,
     navegarA_GpsCamara: () -> Unit,
+    navegarA_Alertas: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -70,6 +71,7 @@ fun MenuScreen(
             navegarA_TableroLectura,
             navegarA_TableroInteractivo,
             navegarA_GpsCamara,
+            navegarA_Alertas,
             modifierPorScaffold
         )
     }
@@ -81,6 +83,7 @@ fun MenuBody(
     navegarA_TableroLectura: () -> Unit,
     navegarA_TableroInteractivo: () -> Unit,
     navegarA_GpsCamara: () -> Unit,
+    navegarA_Alertas: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -91,7 +94,8 @@ fun MenuBody(
         CardOpcion(navegarA_Clima,"Consultar Clima", R.drawable.nubes)
         CardOpcion(navegarA_TableroLectura,"Tablero Lectura", R.drawable.tablero_lectura)
         CardOpcion(navegarA_TableroInteractivo,"Tablero Interacción", R.drawable.tablero_interactivo)
-        CardOpcion(navegarA_GpsCamara,"GPS y Cámara", R.drawable.gps_camara)
+        CardOpcion(navegarA_GpsCamara,"GPS"/*"GPS y Cámara"*/, R.drawable.gps/*R.drawable.gps_camara*/)
+        CardOpcion(navegarA_Alertas,"Historial de Alertas", R.drawable.alertas)
     }
 }
 
@@ -131,5 +135,5 @@ fun CardOpcion(
 @Preview(showBackground = true)
 @Composable
 fun MenuPreview() {
-    MenuScreen({}, {}, {}, {}, {})
+    MenuScreen({}, {}, {}, {}, {}, {})
 }

@@ -5,8 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.bastoninteligente.data.network.Clima
-import com.example.bastoninteligente.data.network.ClimaRepository
+import com.example.bastoninteligente.data.network.retrofit.Clima
+import com.example.bastoninteligente.data.network.retrofit.ClimaRepository
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException

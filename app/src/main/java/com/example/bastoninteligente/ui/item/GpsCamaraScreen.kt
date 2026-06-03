@@ -35,7 +35,7 @@ import com.example.bastoninteligente.ui.navigation.NavigationDestination
 
 object GpsCamaraDestination : NavigationDestination {
     override val ruta = "gps_camara"
-    override val tituloRecurso = "GPS Y Cámara"
+    override val tituloRecurso = "GPS" /*""GPS Y Cámara"*/
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,7 +84,7 @@ fun GpsCamaraBody(
             direccion = bastonState.direccionTexto,
         )
         Spacer(modifier = Modifier.height(100.dp))
-        CardCamara()
+        //CardCamara()
     }
 }
 

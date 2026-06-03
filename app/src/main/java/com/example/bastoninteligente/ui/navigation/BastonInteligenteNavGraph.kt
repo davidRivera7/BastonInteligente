@@ -13,6 +13,8 @@ import com.example.bastoninteligente.ui.item.ClimaDestination
 import com.example.bastoninteligente.ui.item.ClimaScreen
 import com.example.bastoninteligente.ui.item.GpsCamaraDestination
 import com.example.bastoninteligente.ui.item.GpsCamaraScreen
+import com.example.bastoninteligente.ui.item.HistorialAlertasDestination
+import com.example.bastoninteligente.ui.item.HistorialAlertasScreen
 import com.example.bastoninteligente.ui.item.TableroInteractivoDestination
 import com.example.bastoninteligente.ui.item.TableroInteractivoScreen
 import com.example.bastoninteligente.ui.item.TableroLecturaDestination
@@ -41,6 +43,7 @@ fun BastonInteligenteNavHost(
                 navegarA_TableroLectura= { navController.navigate(TableroLecturaDestination.ruta) },
                 navegarA_TableroInteractivo= { navController.navigate(TableroInteractivoDestination.ruta) },
                 navegarA_GpsCamara= { navController.navigate(GpsCamaraDestination.ruta) },
+                navegarA_Alertas= { navController.navigate(HistorialAlertasDestination.ruta) },
             )
         }
 
@@ -63,7 +66,13 @@ fun BastonInteligenteNavHost(
         }
 
         composable(route = GpsCamaraDestination.ruta) {
-            GpsCamaraScreen()
+            GpsCamaraScreen(navegarArriba = { navController.navigateUp() })
+        }
+
+        composable(route = HistorialAlertasDestination.ruta) {
+            HistorialAlertasScreen(
+                navegarArriba = { navController.navigateUp() }
+            )
         }
     }
 }

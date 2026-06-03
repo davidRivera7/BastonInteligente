@@ -5,6 +5,8 @@ plugins {
     id("com.google.devtools.ksp")
     //Navigation:
     kotlin("plugin.serialization") version "2.0.21"
+    //Firebase:
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -90,4 +92,9 @@ dependencies {
 
     // Cliente MQTT
     implementation("com.hivemq:hivemq-mqtt-client:1.3.3")
+
+    // Firebase:
+    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+    // Librería de Firestore:
+    implementation("com.google.firebase:firebase-firestore")
 }

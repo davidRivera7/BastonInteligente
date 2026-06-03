@@ -1,4 +1,4 @@
-package com.example.bastoninteligente.data.network
+package com.example.bastoninteligente.data.network.retrofit
 
 interface ClimaRepository {
     suspend fun obtenerClima(latitud: Double, longitud: Double): Clima

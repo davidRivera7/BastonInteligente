@@ -8,6 +8,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.bastoninteligente.BastonInteligenteApplication
 import com.example.bastoninteligente.ui.home.InicioSesionViewModel
 import com.example.bastoninteligente.ui.item.ClimaViewModel
+import com.example.bastoninteligente.ui.item.GpsCamaraViewModel
+import com.example.bastoninteligente.ui.item.HistorialAlertasViewModel
 import com.example.bastoninteligente.ui.item.TableroInteractivoViewModel
 import com.example.bastoninteligente.ui.item.TableroLecturaViewModel
 
@@ -31,6 +33,17 @@ object AppViewModelProvider {
         initializer {
             TableroInteractivoViewModel(
                 mqttManager = bastonInteligenteApplication().mqttManager
+            )
+        }
+        initializer {
+            GpsCamaraViewModel(
+                mqttManager = bastonInteligenteApplication().mqttManager,
+                geocoder = bastonInteligenteApplication().geocoder
+            )
+        }
+        initializer {
+            HistorialAlertasViewModel(
+                repository = bastonInteligenteApplication().roomContenedor.alertasBocinaRepository
             )
         }
     }
